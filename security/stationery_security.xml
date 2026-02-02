@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="stationery_request_vendor_rule" model="ir.rule">
+            <field name="name">Vendor can see approved requests</field>
+            <field name="model_id" ref="model_stationery_request"/>
+            <field name="groups"
+                   eval="[(4, ref('Stationery_Management.group_stationery_vendor'))]"/>
+            <field name="domain_force">
+                [('state', '=', 'approved')]
+            </field>
+        </record>
+
+    </data>
+</odoo>

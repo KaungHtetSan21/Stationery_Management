@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- =====================================================
+         STEP 1: Custom Module Category
+         This makes all Stationery roles appear together
+         in Settings -> Users -> Access Rights
+    ====================================================== -->
+
+    <record id="module_category_stationery" model="ir.module.category">
+        <field name="name">Stationery Management</field>
+        <field name="description">Stationery request, approval and vendor dispatch roles</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- =====================================================
+         STEP 2: Stationery Security Groups
+    ====================================================== -->
+
+    <!-- Stationery HR -->
+    <record id="group_stationery_hr" model="res.groups">
+        <field name="name">Stationery HR</field>
+        <field name="category_id" ref="Stationery_Management.module_category_stationery"/>
+    </record>
+
+    <!-- Stationery GM -->
+    <record id="group_stationery_gm" model="res.groups">
+        <field name="name">Stationery GM</field>
+        <field name="category_id" ref="Stationery_Management.module_category_stationery"/>
+    </record>
+
+    <!-- Stationery Vendor -->
+    <record id="group_stationery_vendor" model="res.groups">
+        <field name="name">Stationery Vendor</field>
+        <field name="category_id" ref="Stationery_Management.module_category_stationery"/>
+    </record>
+
+</odoo>

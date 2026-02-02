@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="user_stationery_hr" model="res.users">
+        <field name="name">HR User</field>
+        <field name="login">hr_user</field>
+        <field name="password">hr_user</field>
+        <field name="groups_id" eval="[(6, 0, [ref('group_stationery_hr')])]"/>
+    </record>
+
+
+    <record id="user_stationery_gm" model="res.users">
+        <field name="name">GM User</field>
+        <field name="login">gm_user</field>
+        <field name="groups_id" eval="[(6, 0, [ref('group_stationery_gm')])]"/>
+    </record>
+
+    <record id="user_stationery_vendor" model="res.users">
+        <field name="name">Vendor User</field>
+        <field name="login">vendor_user</field>
+        <field name="groups_id" eval="[(6, 0, [ref('group_stationery_vendor')])]"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,19 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_stationery_item_hr,stationery.item HR,model_stationery_item,group_stationery_hr,1,1,1,0
+access_stationery_item_gm,stationery.item GM,model_stationery_item,group_stationery_gm,1,0,0,0
+access_stationery_item_vendor,stationery.item Vendor,model_stationery_item,group_stationery_vendor,1,0,0,0
+
+access_stationery_request_hr,stationery.request HR,model_stationery_request,group_stationery_hr,1,1,1,0
+access_stationery_request_gm,stationery.request GM,model_stationery_request,group_stationery_gm,1,1,0,0
+access_stationery_request_vendor,stationery.request Vendor,model_stationery_request,group_stationery_vendor,1,0,0,0
+
+access_stationery_request_line_hr,stationery.request.line HR,model_stationery_request_line,group_stationery_hr,1,1,1,0
+access_stationery_request_line_gm,stationery.request.line GM,model_stationery_request_line,group_stationery_gm,1,0,0,0
+access_stationery_request_line_vendor,stationery.request.line Vendor,model_stationery_request_line,group_stationery_vendor,1,0,0,0
+
+access_stationery_dispatch_vendor,stationery.dispatch vendor,model_stationery_dispatch,group_stationery_vendor,1,1,1,0
+access_stationery_dispatch_hr,stationery.dispatch hr,model_stationery_dispatch,group_stationery_hr,1,0,0,0
+access_stationery_dispatch_gm,stationery.dispatch gm,model_stationery_dispatch,group_stationery_gm,1,0,0,0
+
+access_stationery_dispatch_line,stationery.dispatch.line,model_stationery_dispatch_line,,1,1,1,1

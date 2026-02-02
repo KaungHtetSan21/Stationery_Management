@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="employee_hr_demo" model="hr.employee">
+        <field name="name">HR Officer Demo</field>
+        <field name="job_title">HR Officer</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_gm_demo" model="hr.employee">
+        <field name="name">General Manager Demo</field>
+        <field name="job_title">General Manager</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+</odoo>

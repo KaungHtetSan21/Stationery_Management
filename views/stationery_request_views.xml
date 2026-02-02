@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =========================
+         Tree View
+    ========================== -->
+    <record id="view_stationery_request_tree" model="ir.ui.view">
+        <field name="name">stationery.request.tree</field>
+        <field name="model">stationery.request</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="requester_id"/>
+                <field name="department"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- =========================
+         Form View
+    ========================== -->
+    <record id="view_stationery_request_form" model="ir.ui.view">
+        <field name="name">stationery.request.form</field>
+        <field name="model">stationery.request</field>
+        <field name="arch" type="xml">
+
+            <form string="Stationery Request">
+
+                <!-- ========= HEADER ========= -->
+                <header>
+
+                    <!-- HR -->
+                    <button name="action_submit"
+                            type="object"
+                            string="Submit"
+                            states="draft"
+                            groups="Stationery_Management.group_stationery_hr"
+                            class="btn-primary"/>
+
+                    <!-- GM -->
+                    <button name="action_approve"
+                            type="object"
+                            string="Approve"
+                            states="submitted"
+                            groups="Stationery_Management.group_stationery_gm"
+                            class="btn-success"/>
+
+                    <button name="action_reject"
+                            type="object"
+                            string="Reject"
+                            states="submitted"
+                            groups="Stationery_Management.group_stationery_gm"
+                            class="btn-danger"/>
+
+                    <!-- Vendor -->
+                    <button name="action_create_dispatch"
+                            type="object"
+                            string="Create Dispatch"
+                            states="approved"
+                            groups="Stationery_Management.group_stationery_vendor"
+                            class="btn-primary"/>
+                            
+
+                    <!-- HR Receive -->
+                    <button name="action_receive"
+                            type="object"
+                            string="Receive"
+                            states="dispatched"
+                            groups="Stationery_Management.group_stationery_hr"
+                            class="btn-success"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,submitted,approved,dispatched,received,rejected"/>
+                </header>
+
+                <!-- ========= BODY ========= -->
+                <sheet>
+
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="requester_id" readonly="1"/>
+                        <field name="department" readonly="1"/>
+                        <field name="approved_by" readonly="1"/>
+                        <field name="approved_date" readonly="1"/>
+                    </group>
+
+                    <notebook>
+
+                        <!-- =========================
+                             ITEMS (STEP 3)
+                        ========================== -->
+                        <page string="Items">
+
+                            <!-- HR: editable only in draft -->
+                            <field name="line_ids"
+                                   groups="Stationery_Management.group_stationery_hr"
+                                   attrs="{'readonly':[('state','!=','draft')]}">
+                                <tree editable="bottom">
+                                    <field name="item_id"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                </tree>
+                            </field>
+
+                            <!-- GM & Vendor: read only -->
+                            <field name="line_ids"
+                                groups="Stationery_Management.group_stationery_gm,Stationery_Management.group_stationery_vendor"
+                                readonly="1">
+                                <tree>
+                                    <field name="item_id"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                </tree>
+                            </field>
+
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <!-- =========================
+         Action
+    ========================== -->
+    <record id="action_stationery_request" model="ir.actions.act_window">
+        <field name="name">Stationery Requests</field>
+        <field name="res_model">stationery.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- =========================
+         Menu
+    ========================== -->
+    <menuitem id="menu_stationery_request"
+              name="Requests"
+              parent="menu_stationery_root"
+              action="action_stationery_request"
+              groups="Stationery_Management.group_stationery_hr,Stationery_Management.group_stationery_gm,Stationery_Management.group_stationery_vendor"/>
+
+</odoo>

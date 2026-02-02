@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="item_pen" model="stationery.item">
+        <field name="name">Ball Pen</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="active">True</field>
+    </record>
+
+    <record id="item_notebook" model="stationery.item">
+        <field name="name">Notebook</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="active">True</field>
+    </record>
+
+    <record id="item_marker" model="stationery.item">
+        <field name="name">Marker</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="active">True</field>
+    </record>
+
+</odoo>

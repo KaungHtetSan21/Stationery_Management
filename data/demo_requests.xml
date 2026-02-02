@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Sample request by HR -->
+    <record id="request_sample_1" model="stationery.request">
+        <field name="name">REQ0001</field>
+        <field name="requester_id" ref="Stationery_Management.user_stationery_hr"/>
+        <field name="state">draft</field>
+    </record>
+
+    <!-- Request lines -->
+    <record id="request_sample_1_line1" model="stationery.request.line">
+        <field name="request_id" ref="request_sample_1"/>
+        <field name="item_id" ref="Stationery_Management.item_pen"/>
+        <field name="quantity">10</field>
+    </record>
+
+    <record id="request_sample_1_line2" model="stationery.request.line">
+        <field name="request_id" ref="request_sample_1"/>
+        <field name="item_id" ref="Stationery_Management.item_notebook"/>
+        <field name="quantity">5</field>
+    </record>
+
+</odoo>
